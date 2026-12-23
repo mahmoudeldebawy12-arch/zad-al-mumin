@@ -583,6 +583,7 @@
       <button type="button" class="tab-btn" data-tab="wird" aria-selected="false">المصحف وورد القرآن</button>
       <button type="button" class="tab-btn" data-tab="qibla" aria-selected="false">القبلة</button>
       <button type="button" class="tab-btn" data-tab="tracker" aria-selected="false">المتابعة اليومية</button>
+      <button type="button" class="tab-btn" data-tab="alerts" aria-selected="false">🔔 الأذان والإشعارات</button>
     </nav>
 
     <!-- Prayers -->
@@ -813,6 +814,130 @@
         </div>
         <div class="progress-track"><div id="trackerBar" class="progress-fill"></div></div>
         <div id="trackerList" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- Alerts & Adhan -->
+    <section id="panel-alerts" class="panel">
+      <div id="alertsWebNotice" class="card" style="border-color:var(--accent);background:var(--primary-soft);">
+        <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">تنبيه خاص بنسخة المتصفح</h2>
+        <p style="font-size:0.86rem;color:var(--muted);">الأذان الكامل وإشعارات ما قبل الصلاة وإشعارات الأذكار والاستغفار في الخلفية تعمل داخل <strong>تطبيق الأندرويد (APK)</strong>. حمّل التطبيق لتفعيل كل التنبيهات بدون إنترنت:</p>
+        <div style="margin-top:10px;">
+          <a href="./ZadAlMumin.apk" download="ZadAlMumin.apk" class="btn btn-primary" style="text-decoration:none;display:inline-block;">⬇️ تحميل تطبيق الأندرويد (ZadAlMumin.apk)</a>
+        </div>
+      </div>
+
+      <div id="alertsNativeWrap" style="display:none;flex-direction:column;gap:14px;">
+        <!-- Permissions card -->
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <h2 style="font-size:1.05rem;font-weight:800;">حالة الأذونات (لضمان وصول الأذان في موعده)</h2>
+            <p style="font-size:0.8rem;color:var(--muted);">فعّل الأذونات التالية علشان الموبايل مايوقفش الأذان أو الإشعارات وهو مقفول</p>
+          </div>
+          <div class="grid-3">
+            <button type="button" id="permNotifBtn" class="btn" style="text-align:center;">إذن الإشعارات: —</button>
+            <button type="button" id="permExactBtn" class="btn" style="text-align:center;">المنبه الدقيق: —</button>
+            <button type="button" id="permBatteryBtn" class="btn" style="text-align:center;">استثناء البطارية: —</button>
+          </div>
+        </div>
+
+        <!-- Adhan card -->
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="toolbar">
+            <div>
+              <h3 style="font-size:1rem;font-weight:800;">الأذان عند دخول وقت الصلاة</h3>
+              <p style="font-size:0.8rem;color:var(--muted);">يشتغل بصوت أذان حقيقي مدمج بدون إنترنت مع زر «إيقاف الأذان»</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <label class="check-card" id="wrap_adhan_enabled">
+              <span class="c-title">تفعيل الأذان التلقائي</span>
+              <input type="checkbox" id="opt_adhan_enabled" />
+            </label>
+            <label class="check-card" id="wrap_adhan_sound">
+              <span class="c-title">تشغيل صوت الأذان</span>
+              <input type="checkbox" id="opt_adhan_sound" />
+            </label>
+          </div>
+          <div>
+            <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">اختيار الصلوات:</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;" id="prayerToggleRow"></div>
+          </div>
+          <div class="toolbar" style="padding-top:10px;border-top:1px solid var(--border);">
+            <div style="font-size:0.82rem;color:var(--muted);">صوت الأذان: <strong id="adhanSourceLabel" style="color:var(--text);">الأذان المدمج</strong></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" id="pickAdhanBtn" class="btn">اختيار MP3 من الجهاز</button>
+              <button type="button" id="clearAdhanBtn" class="btn" style="display:none;">العودة للمدمج</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="testAdhanBtn" class="btn btn-primary">🔊 تجربة الأذان الآن</button>
+            <button type="button" id="stopAdhanBtn" class="btn">⏹ إيقاف الأذان</button>
+          </div>
+        </div>
+
+        <!-- Pre-prayer card -->
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="toolbar">
+            <div>
+              <h3 style="font-size:1rem;font-weight:800;">إشعار التذكير قبل الصلاة</h3>
+              <p style="font-size:0.8rem;color:var(--muted);">ينبهك قبل كل صلاة للاستعداد للوضوء</p>
+            </div>
+            <button type="button" id="testPreBtn" class="btn">تجربة الإشعار</button>
+          </div>
+          <div class="grid-2" style="align-items:center;">
+            <label class="check-card" id="wrap_pre_enabled">
+              <span class="c-title">تفعيل إشعار قبل الصلاة</span>
+              <input type="checkbox" id="opt_pre_enabled" />
+            </label>
+            <label class="city-row" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;">
+              <span>التنبيه قبل الأذان بـ:</span>
+              <select id="opt_pre_minutes">
+                <option value="5">5 دقائق</option>
+                <option value="10">10 دقائق</option>
+                <option value="15">15 دقيقة</option>
+                <option value="20">20 دقيقة</option>
+                <option value="30">30 دقيقة</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Dhikr / Dua / Istighfar card -->
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="toolbar">
+            <div>
+              <h3 style="font-size:1rem;font-weight:800;">إشعارات الأذكار والأدعية والاستغفار</h3>
+              <p style="font-size:0.8rem;color:var(--muted);">تذكير هادئ طوال اليوم (تتوقف تلقائياً من 12 بالليل حتى 6 صباحاً)</p>
+            </div>
+            <button type="button" id="testDhikrBtn" class="btn">تجربة ذكر الآن</button>
+          </div>
+          <div class="grid-2" style="align-items:center;">
+            <label class="check-card" id="wrap_dhikr_enabled">
+              <span class="c-title">تفعيل إشعارات الأذكار والاستغفار</span>
+              <input type="checkbox" id="opt_dhikr_enabled" />
+            </label>
+            <label class="city-row" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;">
+              <span>التكرار:</span>
+              <select id="opt_dhikr_hours">
+                <option value="1">كل ساعة</option>
+                <option value="2">كل ساعتين</option>
+                <option value="3">كل 3 ساعات</option>
+                <option value="4">كل 4 ساعات</option>
+                <option value="6">كل 6 ساعات</option>
+              </select>
+            </label>
+          </div>
+          <label class="check-card" id="wrap_me_enabled">
+            <div>
+              <div class="c-title">تذكير أذكار الصباح والمساء</div>
+              <div class="c-sub">الساعة 7:00 صباحاً والساعة 4:30 عصراً يومياً</div>
+            </div>
+            <input type="checkbox" id="opt_me_enabled" />
+          </label>
+        </div>
+
+        <p id="alertsSavedToast" style="text-align:center;font-size:0.82rem;color:var(--primary);min-height:1.2em;font-weight:600;"></p>
       </div>
     </section>
 
@@ -1447,6 +1572,168 @@
       installBtn.style.display = 'none';
       installHint.style.display = 'none';
     });
+
+    // Native Android Adhan & Notifications UI
+    const NATIVE_PRAYER_NAMES = ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء'];
+    let alertSettings = null;
+    let toastTimer = null;
+
+    function showAlertsToast(msg) {
+      const el = document.getElementById('alertsSavedToast');
+      if (!el) return;
+      el.textContent = msg;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.textContent = ''; }, 2400);
+    }
+
+    function saveNativeAlerts() {
+      if (!window.ZadNative || !window.ZadNative.saveSettings || !alertSettings) return;
+      window.ZadNative.saveSettings(JSON.stringify(alertSettings));
+      showAlertsToast('تم حفظ الإعدادات وتحديث مواعيد الأذان والإشعارات ✓');
+    }
+
+    function syncCheckStyle(id, checked) {
+      const wrap = document.getElementById('wrap_' + id);
+      if (wrap) wrap.classList.toggle('done', !!checked);
+    }
+
+    window.refreshNativeAlertsUI = function () {
+      const webNotice = document.getElementById('alertsWebNotice');
+      const nativeWrap = document.getElementById('alertsNativeWrap');
+      if (!window.ZadNative || !window.ZadNative.getSettings) {
+        if (webNotice) webNotice.style.display = 'block';
+        if (nativeWrap) nativeWrap.style.display = 'none';
+        return;
+      }
+      if (webNotice) webNotice.style.display = 'none';
+      if (nativeWrap) nativeWrap.style.display = 'flex';
+
+      try {
+        alertSettings = JSON.parse(window.ZadNative.getSettings() || '{}');
+      } catch {
+        alertSettings = {};
+      }
+
+      const boolIds = ['adhan_enabled', 'adhan_sound', 'pre_enabled', 'dhikr_enabled', 'me_enabled'];
+      boolIds.forEach(k => {
+        const inp = document.getElementById('opt_' + k);
+        if (inp) {
+          inp.checked = !!alertSettings[k];
+          syncCheckStyle(k, inp.checked);
+        }
+      });
+
+      const preSel = document.getElementById('opt_pre_minutes');
+      if (preSel && alertSettings.pre_minutes) preSel.value = String(alertSettings.pre_minutes);
+
+      const dhikrSel = document.getElementById('opt_dhikr_hours');
+      if (dhikrSel && alertSettings.dhikr_hours) dhikrSel.value = String(alertSettings.dhikr_hours);
+
+      const pRow = document.getElementById('prayerToggleRow');
+      if (pRow) {
+        pRow.innerHTML = NATIVE_PRAYER_NAMES.map((name, i) => {
+          const on = alertSettings['p_' + i] !== false;
+          return `<button type="button" data-pidx="${i}" class="btn ${on ? 'btn-primary' : ''}">${on ? '✓ ' : ''}${name}</button>`;
+        }).join('');
+        pRow.querySelectorAll('button[data-pidx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.pidx);
+            alertSettings['p_' + idx] = !(alertSettings['p_' + idx] !== false);
+            saveNativeAlerts();
+            window.refreshNativeAlertsUI();
+          });
+        });
+      }
+
+      const srcLbl = document.getElementById('adhanSourceLabel');
+      const clrBtn = document.getElementById('clearAdhanBtn');
+      if (srcLbl && clrBtn) {
+        if (alertSettings.has_custom_adhan) {
+          srcLbl.textContent = alertSettings.custom_adhan_name || 'ملف أذان مخصص';
+          clrBtn.style.display = 'inline-block';
+        } else {
+          srcLbl.textContent = 'الأذان المدمج (يعمل بدون إنترنت)';
+          clrBtn.style.display = 'none';
+        }
+      }
+
+      if (window.ZadNative.getPermissionStatus) {
+        try {
+          const p = JSON.parse(window.ZadNative.getPermissionStatus() || '{}');
+          const bNotif = document.getElementById('permNotifBtn');
+          const bExact = document.getElementById('permExactBtn');
+          const bBatt = document.getElementById('permBatteryBtn');
+          if (bNotif) {
+            bNotif.textContent = p.notif ? '✓ إذن الإشعارات مفعّل' : '⚠️ تفعيل إذن الإشعارات';
+            bNotif.classList.toggle('btn-primary', !p.notif);
+          }
+          if (bExact) {
+            bExact.textContent = p.exact ? '✓ المنبه الدقيق مفعّل' : '⚠️ تفعيل المنبه الدقيق';
+            bExact.classList.toggle('btn-primary', !p.exact);
+          }
+          if (bBatt) {
+            bBatt.textContent = p.battery ? '✓ استثناء البطارية مفعّل' : '⚠️ السماح بالعمل في الخلفية';
+            bBatt.classList.toggle('btn-primary', !p.battery);
+          }
+        } catch {}
+      }
+    };
+
+    ['adhan_enabled', 'adhan_sound', 'pre_enabled', 'dhikr_enabled', 'me_enabled'].forEach(k => {
+      const inp = document.getElementById('opt_' + k);
+      if (inp) {
+        inp.addEventListener('change', () => {
+          if (!alertSettings) alertSettings = {};
+          alertSettings[k] = inp.checked;
+          syncCheckStyle(k, inp.checked);
+          saveNativeAlerts();
+        });
+      }
+    });
+
+    const preMinEl = document.getElementById('opt_pre_minutes');
+    if (preMinEl) preMinEl.addEventListener('change', () => {
+      if (!alertSettings) alertSettings = {};
+      alertSettings.pre_minutes = Number(preMinEl.value);
+      saveNativeAlerts();
+    });
+
+    const dhikrHrEl = document.getElementById('opt_dhikr_hours');
+    if (dhikrHrEl) dhikrHrEl.addEventListener('change', () => {
+      if (!alertSettings) alertSettings = {};
+      alertSettings.dhikr_hours = Number(dhikrHrEl.value);
+      saveNativeAlerts();
+    });
+
+    document.getElementById('testAdhanBtn').addEventListener('click', () => {
+      if (window.ZadNative && window.ZadNative.testAdhan) window.ZadNative.testAdhan();
+    });
+    document.getElementById('stopAdhanBtn').addEventListener('click', () => {
+      if (window.ZadNative && window.ZadNative.stopAdhan) window.ZadNative.stopAdhan();
+    });
+    document.getElementById('testPreBtn').addEventListener('click', () => {
+      if (window.ZadNative && window.ZadNative.testPrePrayer) window.ZadNative.testPrePrayer();
+    });
+    document.getElementById('testDhikrBtn').addEventListener('click', () => {
+      if (window.ZadNative && window.ZadNative.testDhikr) window.ZadNative.testDhikr();
+    });
+    document.getElementById('pickAdhanBtn').addEventListener('click', () => {
+      if (window.ZadNative && window.ZadNative.pickCustomAdhan) window.ZadNative.pickCustomAdhan();
+    });
+    document.getElementById('clearAdhanBtn').addEventListener('click', () => {
+      if (window.ZadNative && window.ZadNative.clearCustomAdhan) window.ZadNative.clearCustomAdhan();
+    });
+    document.getElementById('permNotifBtn').addEventListener('click', () => {
+      if (window.ZadNative && window.ZadNative.requestNotificationPermission) window.ZadNative.requestNotificationPermission();
+    });
+    document.getElementById('permExactBtn').addEventListener('click', () => {
+      if (window.ZadNative && window.ZadNative.requestExactAlarmPermission) window.ZadNative.requestExactAlarmPermission();
+    });
+    document.getElementById('permBatteryBtn').addEventListener('click', () => {
+      if (window.ZadNative && window.ZadNative.requestBatteryOptimization) window.ZadNative.requestBatteryOptimization();
+    });
+
+    window.refreshNativeAlertsUI();
   </script>
 </body>
 </html>

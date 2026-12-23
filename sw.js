@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zad-al-mumin-v1';
+const CACHE_NAME = 'zad-al-mumin-v2';
 const APP_SHELL = [
   './',
   './index.html',
