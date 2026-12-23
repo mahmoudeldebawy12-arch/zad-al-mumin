@@ -7,10 +7,17 @@
   <meta name="theme-color" content="#0f5c45" />
   <meta property="og:title" content="زاد المؤمن | إعداد mahmoud Basuoni" />
   <meta property="og:description" content="رفيقك الإيماني اليومي: مواقيت الصلاة، الأذكار التفاعلية، السبحة الإلكترونية، ورد القرآن، القبلة، ومحاسبة النفس." />
+  <meta property="og:image" content="https://mahmoudeldebawy12-arch.github.io/zad-al-mumin/icons/icon-512.png" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_EG" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="زاد المؤمن" />
   <title>زاد المؤمن | رفيقك الإيماني اليومي — mahmoud Basuoni</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f5c45'/%3E%3Crect x='18' y='18' width='28' height='28' rx='2' fill='none' stroke='%23d4af5f' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' rx='2' transform='rotate(45 32 32)' fill='none' stroke='%23d4af5f' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23d4af5f'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -558,9 +565,15 @@
       <div class="header-meta">
         <span class="chip" id="hijriDate">—</span>
         <span class="chip muted" id="gregorianDate">—</span>
+        <button type="button" id="installAppBtn" class="btn btn-primary theme-btn" style="display:none;" aria-label="تثبيت التطبيق">📲 تثبيت التطبيق</button>
         <button type="button" id="themeToggle" class="btn theme-btn" aria-label="تبديل المظهر">🌙 ليلي</button>
       </div>
     </header>
+
+    <div id="installHint" class="card" style="display:none;padding:12px 16px;font-size:0.84rem;justify-content:space-between;align-items:center;gap:10px;border-color:var(--primary);background:var(--primary-soft);">
+      <span id="installHintText"></span>
+      <button type="button" id="closeInstallHint" class="btn" style="padding:4px 10px;font-size:0.78rem;">إغلاق</button>
+    </div>
 
     <!-- Nav Tabs -->
     <nav class="tabs" aria-label="الأقسام الرئيسية">
@@ -1380,6 +1393,57 @@
     renderQibla();
     renderTracker();
     setInterval(renderPrayers, 1000);
+
+    // PWA Service Worker & Install Prompt
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installAppBtn');
+    const installHint = document.getElementById('installHint');
+    const installHintText = document.getElementById('installHintText');
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+    if (!isStandalone) {
+      if (isIOS) {
+        installBtn.style.display = 'inline-flex';
+      }
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.style.display = 'inline-flex';
+      });
+    }
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          installBtn.style.display = 'none';
+        }
+        deferredPrompt = null;
+      } else if (isIOS) {
+        installHintText.textContent = 'لتثبيت التطبيق على آيفون: اضغط زر المشاركة (Share) في سفاري ثم اختر «إضافة إلى الشاشة الرئيسية».';
+        installHint.style.display = 'flex';
+      } else {
+        installHintText.textContent = 'من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية».';
+        installHint.style.display = 'flex';
+      }
+    });
+
+    document.getElementById('closeInstallHint').addEventListener('click', () => {
+      installHint.style.display = 'none';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBtn.style.display = 'none';
+      installHint.style.display = 'none';
+    });
   </script>
 </body>
 </html>

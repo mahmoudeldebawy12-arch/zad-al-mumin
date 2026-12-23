@@ -1,11 +1,35 @@
 {
+  "id": "/zad-al-mumin/",
   "name": "mahmoud Basuoni",
-  "short_name": "mahmoud Basuoni",
+  "short_name": "زاد المؤمن",
   "description": "برنامج ديني يومي لمواقيت الصلاة في مصر والأذكار والسبحة وورد القرآن واتجاه القبلة ومتابعة العبادات.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "dir": "rtl",
   "lang": "ar",
-  "background_color": "#f6f8f5",
-  "theme_color": "#0f5c45"
+  "background_color": "#0b4635",
+  "theme_color": "#0f5c45",
+  "categories": ["lifestyle", "books", "education"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
