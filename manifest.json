@@ -1,0 +1,11 @@
+{
+  "name": "mahmoud Basuoni",
+  "short_name": "mahmoud Basuoni",
+  "description": "برنامج ديني يومي لمواقيت الصلاة في مصر والأذكار والسبحة وورد القرآن واتجاه القبلة ومتابعة العبادات.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f6f8f5",
+  "theme_color": "#0f5c45"
+}
